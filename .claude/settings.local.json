@@ -6,9 +6,16 @@
       "Bash(git add *)",
       "Bash(git commit *)",
       "Bash(npm run *)",
-      "Bash(git stash *)"
-      "Bash(npm run *)",
-      "Bash(git add *)",
+      "Bash(git stash *)",
+      "Bash(git cherry-pick *)",
+      "Bash(curl -s http://localhost:3000/)",
+      "Bash(curl -s http://localhost:3000/shared/test-id)",
+      "Bash(pkill *)",
+      "Bash(curl -s http://localhost:3000/api/expenses)",
+      "Bash(curl -s http://localhost:3000/export-hub)",
+      "Bash(curl -s http://localhost:3001/api/expenses)",
+      "Bash(git merge *)",
+      "Bash(git branch *)"
     ]
   }
 }
