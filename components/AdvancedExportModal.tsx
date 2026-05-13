@@ -48,8 +48,9 @@ export function AdvancedExportModal({ open, onClose, expenses }: Props) {
 
   const filteredExpenses = useMemo(() => {
     return expenses.filter((e) => {
-      if (fromDate && e.date < fromDate) return false;
-      if (toDate && e.date > toDate) return false;
+      const expenseDate = e.date.substring(0, 10);
+      if (fromDate && expenseDate < fromDate) return false;
+      if (toDate && expenseDate > toDate) return false;
       if (!selectedCategories.has(e.category)) return false;
       return true;
     });
@@ -65,10 +66,16 @@ export function AdvancedExportModal({ open, onClose, expenses }: Props) {
   };
 
   const handleExport = () => {
+    const trimmedFilename = filename.trim();
+    if (!trimmedFilename) {
+      alert("Please enter a filename");
+      return;
+    }
+
     startTransition(async () => {
-      const fullFilename = filename.endsWith(getFileExtension())
-        ? filename
-        : filename + getFileExtension();
+      const fullFilename = trimmedFilename.endsWith(getFileExtension())
+        ? trimmedFilename
+        : trimmedFilename + getFileExtension();
 
       if (format === "csv") {
         exportToCSV(filteredExpenses, fullFilename);
@@ -226,15 +233,26 @@ export function AdvancedExportModal({ open, onClose, expenses }: Props) {
             </div>
           </div>
 
+          {/* Warning if no categories selected */}
+          {selectedCategories.size === 0 && (
+            <div className="rounded-lg bg-yellow-50 border border-yellow-200 p-3">
+              <p className="text-sm text-yellow-800">
+                ⚠️ No categories selected. Export will be empty. Please select at least one category.
+              </p>
+            </div>
+          )}
+
           {/* Preview */}
           <div>
             <label className="block text-sm font-semibold text-slate-900 mb-3">
-              Preview (first 5 rows)
+              Preview {filteredExpenses.length > 5 ? `(showing 5 of ${filteredExpenses.length})` : ""}
             </label>
             <div className="rounded-lg border border-slate-200 overflow-hidden">
               {preview.length === 0 ? (
                 <div className="bg-slate-50 px-4 py-8 text-center text-sm text-slate-500">
-                  No expenses match your filters
+                  {selectedCategories.size === 0
+                    ? "No categories selected"
+                    : "No expenses match your filters"}
                 </div>
               ) : (
                 <div className="overflow-x-auto">
@@ -311,7 +329,12 @@ export function AdvancedExportModal({ open, onClose, expenses }: Props) {
           </button>
           <button
             onClick={handleExport}
-            disabled={isPending || filteredExpenses.length === 0}
+            disabled={
+              isPending ||
+              filteredExpenses.length === 0 ||
+              selectedCategories.size === 0 ||
+              !filename.trim()
+            }
             className="inline-flex items-center gap-2 rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-500 disabled:opacity-50"
           >
             <Download className="h-4 w-4" />

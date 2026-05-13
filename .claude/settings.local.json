@@ -6,7 +6,8 @@
       "Bash(npm run *)",
       "Bash(git add *)",
       "Bash(git commit -m 'feat: Add data export to dashboard *)",
-      "Bash(git commit -m 'feat: Implement advanced export modal with multiple formats and filters *)"
+      "Bash(git commit -m 'feat: Implement advanced export modal with multiple formats and filters *)",
+      "Bash(git commit -m 'fix: Resolve date filtering bug and add validation checks *)"
     ]
   }
 }
