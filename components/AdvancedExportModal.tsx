@@ -3,11 +3,11 @@
 import { useState, useMemo, useTransition } from "react";
 import { X, Download, FileText } from "lucide-react";
 import { CATEGORIES, type Category, type ExpenseView } from "@/lib/types";
-import { exportToCSV, exportToJSON } from "@/lib/export";
+import { exportToCSV, exportToJSON, exportToPDF } from "@/lib/export";
 import { formatCurrency, formatDate } from "@/lib/format";
 import { CategoryBadge } from "./CategoryBadge";
 
-type ExportFormat = "csv" | "json";
+type ExportFormat = "csv" | "json" | "pdf";
 
 interface Props {
   open: boolean;
@@ -81,6 +81,8 @@ export function AdvancedExportModal({ open, onClose, expenses }: Props) {
         exportToCSV(filteredExpenses, fullFilename);
       } else if (format === "json") {
         exportToJSON(filteredExpenses, fullFilename);
+      } else if (format === "pdf") {
+        exportToPDF(filteredExpenses, fullFilename);
       }
 
       setTimeout(() => onClose(), 300);
@@ -119,8 +121,8 @@ export function AdvancedExportModal({ open, onClose, expenses }: Props) {
             <label className="block text-sm font-semibold text-slate-900 mb-3">
               Export Format
             </label>
-            <div className="grid grid-cols-2 gap-3">
-              {["csv", "json"].map((fmt) => (
+            <div className="grid grid-cols-3 gap-3">
+              {["csv", "json", "pdf"].map((fmt) => (
                 <button
                   key={fmt}
                   onClick={() => setFormat(fmt as ExportFormat)}
