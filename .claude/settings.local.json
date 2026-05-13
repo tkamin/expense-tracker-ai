@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm install *)",
+      "Bash(git checkout *)",
+      "Bash(npm run *)",
+      "Bash(git add *)",
+      "Bash(git commit -m 'feat: Add data export to dashboard *)",
+      "Bash(git commit -m 'feat: Implement advanced export modal with multiple formats and filters *)"
+    ]
+  }
+}

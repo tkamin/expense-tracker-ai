@@ -3,6 +3,7 @@ import { SummaryCards } from "@/components/SummaryCards";
 import { CategoryPieChart } from "@/components/CategoryPieChart";
 import { MonthlyBarChart } from "@/components/MonthlyBarChart";
 import { RecentExpenses } from "@/components/RecentExpenses";
+import { AdvancedExportButton } from "@/components/AdvancedExportButton";
 import { EmptyState } from "@/components/EmptyState";
 import type { ExpenseView } from "@/lib/types";
 
@@ -27,13 +28,16 @@ export default async function DashboardPage() {
 
   return (
     <div className="space-y-6">
-      <div>
-        <h1 className="text-3xl font-bold tracking-tight text-slate-900">
-          Dashboard
-        </h1>
-        <p className="mt-2 text-base text-slate-600">
-          An overview of your spending.
-        </p>
+      <div className="flex items-center justify-between gap-4">
+        <div>
+          <h1 className="text-3xl font-bold tracking-tight text-slate-900">
+            Dashboard
+          </h1>
+          <p className="mt-2 text-base text-slate-600">
+            An overview of your spending.
+          </p>
+        </div>
+        <AdvancedExportButton expenses={expenses} />
       </div>
 
       <SummaryCards expenses={expenses} />
